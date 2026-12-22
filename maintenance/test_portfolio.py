@@ -22,6 +22,7 @@ class MaintenanceTests(unittest.TestCase):
         self.root=Path(self.tmp.name); self.repo=self.root/'repo'; self.repo.mkdir()
         run(self.repo,'init','-b','main'); run(self.repo,'config','user.name','Test'); run(self.repo,'config','user.email','test@example.invalid')
         run(self.repo,'remote','add','origin',m.EXPECTED_REMOTE)
+        run(self.repo,'config','core.autocrlf','true')
         for page,path in m.PAGES.items():
             anchor={'home':'<section class="portfolio-contact"></section>',
                     'cv':'<h2 class="wp-block-heading">Download Curriculum Vitae</h2>'}.get(page,'</div><!-- .entry-content .clear -->')
@@ -45,7 +46,7 @@ class MaintenanceTests(unittest.TestCase):
         result=self.prepare()
         self.assertEqual(set(result['changed']),{m.LEDGER,*[m.PAGES[p] for p in m.ROUTES['fellowship']]})
         for page,path in m.PAGES.items():
-            before=(self.repo/path).read_bytes(); after=(self.dest/'candidate'/path).read_bytes()
+            before=m.tracked(self.repo,self.base,path); after=(self.dest/'candidate'/path).read_bytes()
             self.assertEqual(b'Fictional Fellowship' in after,page in m.ROUTES['fellowship'])
             self.assertEqual(before.split(b'<main>')[0],after.split(b'<main>')[0])
             self.assertEqual(before.split(b'</main>')[1],after.split(b'</main>')[1])

@@ -235,11 +235,14 @@ def apply(repo,dest,approval):
     receipt=read_json(dest/'receipt.json')
     need(sha((dest/'receipt.json').read_bytes())==approval,'Review receipt changed during application.')
     # No commit, push, external transmission or WordPress changes. Restore on write error.
-    old=files_at(repo,result['base']); changed=result['changed']; written=[]
+    old=files_at(repo,result['base']); changed=result['changed']; written=[]; working={}
     try:
         for p in changed:
             target=repo/p
-            need(target.is_file() and not target.is_symlink() and target.read_bytes()==old[p],'Working copy differs: '+p)
+            need(target.is_file() and not target.is_symlink(),'Working copy differs: '+p)
+            working[p]=target.read_bytes()
+            # Git compares canonical blobs; Windows may legitimately check out CRLF.
+            need(working[p]==old[p] or (p!=PDF and working[p].replace(b'\r\n',b'\n')==old[p]),'Working copy differs: '+p)
         for p in changed:
             target=repo/p; data=(dest/'candidate'/p).read_bytes()
             need(sha(data)==receipt['candidate'][p],'Draft changed during application.')
@@ -253,7 +256,7 @@ def apply(repo,dest,approval):
         actual=set(gittext(repo,'diff','--name-only').splitlines())
         need(actual==set(changed),'Unexpected working tree diff.')
     except Exception:
-        for p in written: (repo/p).write_bytes(old[p])
+        for p in written: (repo/p).write_bytes(working[p])
         raise
     return dict(result,application='LOCAL_WORKTREE_ONLY',publication='NOT_STARTED')
 
