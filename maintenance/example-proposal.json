@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "operation": "new",
+  "milestone": {
+    "id": "example-only",
+    "category": "fellowship",
+    "title": "REPLACE with verified title",
+    "organisation": "REPLACE with organisation",
+    "date": "2027-01",
+    "status": "completed",
+    "description": "REPLACE with a factual, publication-approved description.",
+    "url": ""
+  },
+  "replacements": [],
+  "existing_claims_reviewed": false,
+  "cv": {
+    "action": "retain",
+    "reason": "REPLACE with a reviewed reason or provide a reviewed revised PDF."
+  }
+}
