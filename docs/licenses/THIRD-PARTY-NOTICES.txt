@@ -1,0 +1,23 @@
+Third-party software and fonts
+==============================
+
+The public portfolio contains rendered HTML and its selected client-side dependencies only.
+Professional portfolio text and the CV are the personal content of Buriro Chimodoi Ezekia;
+this notice does not grant a blanket software licence over that personal content.
+
+Astra 4.14.4 — Brainstorm Force; GPLv2 or later (see Astra readme and GPL text).
+Exact upstream distribution: https://downloads.wordpress.org/theme/astra.4.14.4.zip
+Packaged editable frontend.js and theme stylesheet header: repository third-party-source/astra-4.14.4.
+The upstream theme distribution supplies the stylesheet in minified form.
+
+WordPress 7.2 — WordPress contributors; GPLv2 or later; see WordPress-7.2-GPL.txt.
+Exact upstream distribution: https://downloads.wordpress.org/release/wordpress-7.2.zip
+Development source: https://github.com/WordPress/wordpress-develop/tree/7.2
+The non-minified distributed WordPress client modules are in repository third-party-source/wordpress-7.2.
+
+Inter — Inter Project Authors; SIL Open Font License 1.1. See Inter-OFL.txt and FONT-COPYRIGHTS.txt.
+Upstream: https://github.com/rsms/inter
+Google Fonts licence: https://github.com/google/fonts/blob/main/ofl/inter/OFL.txt
+
+The original client scripts and Astra stylesheet match the official versioned release bytes.
+Only stylesheet asset URLs, document references and publication metadata were adapted for static hosting.
