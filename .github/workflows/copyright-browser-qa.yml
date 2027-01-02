@@ -1,0 +1,31 @@
+name: Isolated copyright browser QA
+on:
+  push:
+    branches:
+      - qa/dynamic-copyright-year
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          path: base
+          persist-credentials: false
+      - name: Prepare original and exact candidate site
+        run: |
+          git -C base archive 2d3427369773f0d8f513060fc2f959c3064cb295 docs | tar -x
+          mv docs original-docs
+          cp base/maintenance/qa_copyright_once.py ./check_footer.py
+          test "$(git -C base rev-parse HEAD:docs)" = "$(git -C base rev-parse 9eddce4c1bfaaa126fa7d36ab4617d6e1c9e8c17:docs)"
+          echo "APPROVED_DOCS_TREE_MATCH=PASS"
+      - name: Install browser test dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install playwright==1.56.0
+          .venv/bin/python -m playwright install --with-deps chromium
+      - name: Run private loopback browser checks
+        run: .venv/bin/python check_footer.py
